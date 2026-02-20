@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <!-- tailwind+daisy -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+    *{
+         font-family: "Outfit", sans-serif;
+    }
+</style>
+</head>
+<body>
+    <!-- login -->
+     <section class="min-h-screen max-w-md bg-base-200 mx-auto">
+        <div class="pt-50">
+            <img src="./assets/Logo-full.png" alt="" class="mx-auto">
+            <div class="mt-10 mx-auto card bg-base-100 w-full max-w-sm shrink-0 shadow-xl">
+                <div class="card-body ">
+                    <fieldset class="fieldset rounded-xl">
+                        <label class="label text-neutral font-bold pl-2">Phone Number</label>
+                        <input id="NumInput" minlength="11" maxlength="11" type="text" class="input rounded-full bg-base-200"   placeholder="11 digit number" />
+                        <label class="label text-neutral font-bold">4 digit pin</label>
+                        <input id="PinInput" minlength="4" maxlength="4" type="password" class="input rounded-full bg-base-200" placeholder="pin" />
+                        
+                        <button id="login-btn" class="btn btn-primary mt-4 rounded-full">Login</button>
+                    </fieldset>
+                </div>
+        </div>
+     </section>
+
+
+
+
+     <script>
+        document.getElementById("login-btn").addEventListener("click", function(){
+            // console.log('button clicked')
+            const inputNum = document.getElementById("NumInput")
+            const getNum = inputNum.value
+            console.log(getNum)
+            const inputPin = document.getElementById("PinInput")
+            const getPin = inputPin.value;
+            console.log(getPin)
+        
+        if (getNum=="11111111111" && getPin=="1111") {
+            alert("login done")
+            window.location.assign("/home.html")
+        } else {
+            alert("login failed");
+            return;
+        }
+        })
+     </script>
+</body>
+</html>
